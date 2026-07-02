@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Be an Admin</h1>
+        <form class="join" action="/admin" method="POST" >
+            <label for="admincode">
+                Enter the admin code!
+                <input id="admincode" name="admincode" type="text">
+            </label>
+            <button>Submit</button>
+        </form>
+        <% if (error) { %>
+            <%= error %>
+        <% } %>
+    </div>
+</body>
+</html>

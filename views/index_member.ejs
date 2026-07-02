@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main">
+        <h1>Welcome, <%= user.username %></h1>
+        <div class="main menu">
+            <a href="/new">Create new message</a>
+            <a href="/logout">Log out</a>
+            <% if (user.status) { %>
+                <p>You are a member!</p>
+            <% } else { %>
+                <a href="/join">Have a secret passcode?</a>
+            <% } %>
+            <% if (user.admin) { %>
+                <p>You are an admin!</p>
+            <% } else { %>
+                <a href="/admin">Wanna be an admin?</a>
+            <% } %>
+        </div>
+
+        <% for (message of messages) { %>
+            <div class="messageCard">
+                <p>Author: 
+                    <% if (user.status) { %>
+                        <%= message.username %>
+                    <% } else { %>
+                        ***
+                    <% } %>
+                </p>
+                <p>Date:
+                    <% if (user.status) { %>
+                        <%= message.date.toLocaleDateString() %>
+                    <% } else { %>
+                        **/**/****
+                    <% } %>
+                </p>
+            <% if (user.admin) { %>
+                <form action="/delete" method="POST" >
+                    <input type="text" name="messageId" value="<%= message.id %>" hidden >
+                    <button>Delete</button>
+                </form>
+            <% } %>
+                <p>Title: <%= message.title %></p>
+                <p>Content: <%= message.content %></p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
